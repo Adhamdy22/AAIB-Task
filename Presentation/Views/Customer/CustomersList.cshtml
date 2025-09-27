@@ -1,0 +1,66 @@
+﻿@using DTOS.BankCustomer
+@model List<ViewAllBankCustomersDTO>
+
+@{
+    ViewData["Title"] = "Customers List";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/Customer/GetAllCustomers.css" />
+}
+
+<div class="container mt-5">
+
+    <!-- Logo -->
+    <div class="text-center mb-4">
+        <img src="~/images/البنك_العربى_الافريقى_الدولى.png"
+             alt="Company Logo"
+             style="width:150px; height:30px; margin-bottom:20px;" />
+    </div>
+
+    <!-- Header and Add Button -->
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h3>Customers List</h3>
+        <a asp-controller="Customer" asp-action="AddCustomer" class="btn btn-success">
+            + Add New Customer
+        </a>
+    </div>
+
+    <!-- Customers Table -->
+    <div class="card shadow p-3 rounded">
+        <table class="table table-hover text-center align-middle mb-0">
+            <thead class="table-dark">
+                <tr>
+                    <th>Name</th>
+                    <th>Account Number</th>
+                    <th>National ID</th>
+                    <th>Request Type</th>
+                    <th>Category</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (Model == null || !Model.Any())
+                {
+                    <tr>
+                        <td colspan="5" class="text-muted py-4">
+                            No customers found.
+                        </td>
+                    </tr>
+                }
+                else
+                {
+                    @foreach (var customer in Model)
+                    {
+                        <tr>
+                            <td>@customer.CustomerName</td>
+                            <td>@customer.AccountNumber</td>
+                            <td>@customer.NationalId</td>
+                            <td>@customer.RequestType</td>
+                            <td>@customer.CustomerCategory</td>
+                        </tr>
+                    }
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

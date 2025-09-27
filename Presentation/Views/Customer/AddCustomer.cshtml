@@ -1,0 +1,124 @@
+﻿@model DTOS.BankCustomer.AddNewCustomerDTO
+
+@{
+    ViewData["Title"] = "Add New Customer";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/Customer/AddNewCustomer.css" />
+}
+
+<div class="container d-flex justify-content-center align-items-center vh-100">
+    <div class="text-center">
+
+        <!-- Logo -->
+        <img src="~/images/البنك_العربى_الافريقى_الدولى.png"
+             alt="Logo" style="width:150px; height:30px; margin-bottom:20px;" />
+
+        <!-- Card -->
+        <div class="card shadow-lg p-4" style="width: 380px; border-radius: 15px;">
+            <h4 class="mb-3">Add New Customer</h4>
+
+            <form asp-action="AddCustomer" method="post" id="customerForm">
+
+                <!-- Customer Name -->
+                <div class="form-group mb-3">
+                    <label asp-for="CustomerName"></label>
+                    <input asp-for="CustomerName" class="form-control" id="customerNameInput" />
+                    <span asp-validation-for="CustomerName" class="text-danger"></span>
+                </div>
+
+                <!-- Account Number -->
+                <div class="form-group mb-3">
+                    <label asp-for="AccountNumber"></label>
+                    <input asp-for="AccountNumber" class="form-control" id="accountNumberInput" />
+                    <span asp-validation-for="AccountNumber" class="text-danger"></span>
+                </div>
+
+                <!-- National ID -->
+                <div class="form-group mb-3">
+                    <label asp-for="NationalId"></label>
+                    <input asp-for="NationalId" class="form-control" id="nationalIdInput" />
+                    <span asp-validation-for="NationalId" class="text-danger"></span>
+                </div>
+
+                <!-- Request Type Dropdown -->
+                <div class="form-group mb-3">
+                    <label asp-for="RequestType"></label>
+                    <select asp-for="RequestType" class="form-control" id="requestTypeInput"
+                            asp-items="Html.GetEnumSelectList<RequestTypes>()">
+                        <option value="">-- Select Request Type --</option>
+                    </select>
+                    <span asp-validation-for="RequestType" class="text-danger"></span>
+                </div>
+
+                <!-- Category Dropdown -->
+                <div class="form-group mb-3">
+                    <label asp-for="Category"></label>
+                    <select asp-for="Category" class="form-control" id="categoryInput"
+                            asp-items="Html.GetEnumSelectList<Categories>()">
+                        <option value="">-- Select Category --</option>
+                    </select>
+                    <span asp-validation-for="Category" class="text-danger"></span>
+                </div>
+
+                <!-- Submit Button -->
+                <button type="submit" class="btn btn-primary w-100" id="addBtn" disabled>
+                    <span id="btnText">Add Customer</span>
+                    <span id="btnLoader" class="spinner-border spinner-border-sm d-none"></span>
+                </button>
+            </form>
+
+            <div class="mt-3">
+                <a asp-controller="Customer" asp-action="CustomersList" class="btn btn-link">Back to Customers List</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+
+    <script>
+        $(document).ready(function () {
+            const addBtn = $("#addBtn");
+            const btnText = $("#btnText");
+            const btnLoader = $("#btnLoader");
+            const form = $("#customerForm");
+
+            // Run validation immediately on page load
+            form.validate().form();
+
+            // Toggle button based on form validity
+            function toggleButton() {
+                addBtn.prop("disabled", !form.valid());
+            }
+
+            // Validate fields in real-time as user types/changes
+            form.find("input, select").on("input change", function () {
+                $(this).valid();   // trigger field validation
+                toggleButton();    // enable/disable button
+            });
+
+            // Initial validation + button state
+            toggleButton();
+
+            // Button loading state on submit
+            form.on("submit", function () {
+                addBtn.prop("disabled", true);
+                btnText.addClass("d-none");
+                btnLoader.removeClass("d-none");
+            });
+
+            // Toastr messages
+        @if (TempData["SuccessMessage"] != null)
+        {
+            <text>toastr.success("@TempData["SuccessMessage"]");</text>
+        }
+        @if (TempData["ErrorMessage"] != null)
+        {
+            <text>toastr.error("@TempData["ErrorMessage"]");</text>
+        }
+        });
+    </script>
+}

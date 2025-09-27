@@ -1,0 +1,80 @@
+﻿@model DTOS.Auth.Login.LoginDTO
+
+@{
+    ViewData["Title"] = "Login";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/Auth/Login.css" />
+}
+
+<div class="container d-flex justify-content-center align-items-center vh-100">
+    <div class="text-center">
+       
+        <img src="~/images/البنك_العربى_الافريقى_الدولى.png" alt="Logo" style="width:150px; height:30px; margin-bottom:20px;" />
+
+      
+        <div class="card shadow-lg p-4" style="width: 350px; border-radius: 15px;">
+            <h4 class="mb-3">Login</h4>
+
+            <form asp-action="Login" method="post" id="loginForm">
+                <div class="form-group mb-3">
+                    <label asp-for="UserName"></label>
+                    <input asp-for="UserName" class="form-control" id="usernameInput" />
+                    <span asp-validation-for="UserName" class="text-danger"></span>
+                </div>
+
+                <div class="form-group mb-3">
+                    <label asp-for="Password"></label>
+                    <input asp-for="Password" class="form-control" id="passwordInput" type="password" />
+                    <span asp-validation-for="Password" class="text-danger"></span>
+                </div>
+
+                <button type="submit" class="btn btn-primary w-100" id="loginBtn" disabled>
+                    <span id="btnText">Login</span>
+                    <span id="btnLoader" class="spinner-border spinner-border-sm d-none"></span>
+                </button>
+            </form>
+
+            <div class="mt-3">
+                <span>Don’t have an account?</span>
+                <a asp-controller="Auth" asp-action="Register">Register</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+
+    <script>
+        $(document).ready(function () {
+            const loginBtn = $("#loginBtn");
+            const btnText = $("#btnText");
+            const btnLoader = $("#btnLoader");
+
+            function toggleButton() {
+                let user = $("#usernameInput").val().trim();
+                let pass = $("#passwordInput").val().trim();
+                loginBtn.prop("disabled", !(user && pass));
+            }
+
+            $("#usernameInput, #passwordInput").on("input", toggleButton);
+
+            $("#loginForm").on("submit", function () {
+                loginBtn.prop("disabled", true);
+                btnText.addClass("d-none");
+                btnLoader.removeClass("d-none");
+            });
+
+        @if (TempData["SuccessMessage"] != null)
+        {
+            <text>toastr.success("@TempData["SuccessMessage"]");</text>
+        }
+        @if (TempData["ErrorMessage"] != null)
+        {
+            <text>toastr.error("@TempData["ErrorMessage"]");</text>
+        }
+        });
+    </script>
+}
